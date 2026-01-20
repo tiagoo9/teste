@@ -1,0 +1,66 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Car Price Estimation Using Consumer Preferences\\
+  {\footnotesize Instituto Superior de Engenharia do Porto (ISEP) - MEIA}
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Eduardo da Silva}
+  \IEEEauthorblockA{\textit{MEIA} \\
+    \textit{ISEP}\\
+  1201371@isep.ipp.pt}
+  \and
+  \IEEEauthorblockN{2\textsuperscript{nd} Gonçalo Nobre}
+  \IEEEauthorblockA{\textit{MEIA} \\
+    \textit{ISEP}\\
+  1210810@isep.ipp.pt}
+  \and
+  \IEEEauthorblockN{3\textsuperscript{rd} João Castro}
+  \IEEEauthorblockA{\textit{MEIA} \\
+    \textit{ISEP}\\
+  1250427@isep.ipp.pt}
+  \and
+  \IEEEauthorblockN{4\textsuperscript{th} Oleksandr Sierov}
+  \IEEEauthorblockA{\textit{MEIA} \\
+    \textit{ISEP}\\
+  1250430@isep.ipp.pt}
+  \and
+  \IEEEauthorblockN{5\textsuperscript{th} Tiago Marques}
+  \IEEEauthorblockA{\textit{MEIA} \\
+    \textit{ISEP}\\
+  1201276@isep.ipp.pt}
+  \and
+}
+
+\maketitle
+
+\begin{abstract}
+  This project focuses on developing a decision support system for the used car market by combining machine learning with multi-criteria decision analysis. The goal is to provide users with accurate price estimations and personalized car recommendations. We used an XGBoost model to predict market prices with high accuracy, achieving a median error of 4.5\%. To rank the vehicles, we implemented the TOPSIS algorithm, which balances general priorities like fuel economy and price with the user's personal tastes, such as brand or body style. The results show that this approach helps consumers make more informed decisions by combining market data with their individual preferences.
+\end{abstract}
+
+\begin{IEEEkeywords}
+  Machine Learning, XGBoost, TOPSIS, Car Price Prediction, Decision Support, Used Car Market.
+\end{IEEEkeywords}
+
+\input{Chap/chap1.tex}
+
+\input{Chap/chap2.tex}
+\input{Chap/chap3.tex}
+\input{Chap/chap4.tex}
+\input{Chap/chap5.tex}
+\input{Chap/bibliography.tex}
+\vspace{12pt}
+
+\end{document}

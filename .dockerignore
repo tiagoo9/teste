@@ -1,0 +1,13 @@
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/node_modules
+**/.next
+**/out
+**/.env
+**/.git
+**/.vscode
+**/.DS_Store
+notebooks/

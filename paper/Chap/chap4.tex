@@ -1,0 +1,92 @@
+\section{Data Processing and Decision Support}
+\label{chap:data_processing}
+
+This chapter details the methodology employed for data acquisition, preprocessing, and the implementation of the decision support system. The effectiveness of any machine learning model or ranking algorithm is intrinsically linked to the quality and richness of the underlying data. Therefore, significant effort was dedicated to ensuring a robust and clean data pipeline.
+
+\subsection{Data Preparation and Feature Engineering}
+The primary dataset used for vehicle specification analysis is \texttt{data.csv}, which consists of a comprehensive collection of automotive features across various makes and models. The initial stage of our workflow involved establishing a reproducible computational pipeline to handle the inherent noise and missing information common in real-world datasets.
+
+\subsubsection{Data Cleaning}
+The cleaning process began with the identification and removal of duplicate records to ensure statistical integrity. Furthermore, we filtered out ``impossible values''—such as non-electric vehicles reported with zero cylinders or negative market prices—which could skew the predictive accuracy of our models.
+
+\subsubsection{Hierarchical Imputation Strategy}
+To address missing values, we implemented a hierarchical imputation strategy that leverages existing relationships between vehicle attributes:
+\begin{itemize}
+  \item \textbf{Engine Horsepower:} Missing values were imputed based on the median HP for the respective Make-Model-Year combination.
+  \item \textbf{Engine Cylinders:} We utilized the correlation between horsepower and cylinder count. For electric vehicles, cylinders were automatically set to zero, while for internal combustion engines, the mode of cylinders for a specific power range and manufacturer was applied.
+  \item \textbf{Number of Doors:} Imputation was performed based on the standard configuration for each vehicle style (e.g., Sedan, Coupe, SUV).
+\end{itemize}
+
+\subsubsection{Feature Augmentation}
+Several new metrics were engineered to enhance the analytical capabilities of our platform:
+\begin{itemize}
+  \item \textbf{Vehicle Age:} Derived from the current year to serve as a primary factor in depreciation analysis.
+  \item \textbf{Fuel Efficiency Ratings:} Categorical ratings for city and highway MPG were generated to facilitate multi-criteria comparisons.
+  \item \textbf{Market Indicators:} Binary indicators such as \texttt{Is\_Electric} and \texttt{Is\_Luxury} were created to allow the system to differentiate between conventional and premium segments effectively.
+\end{itemize}
+
+\subsection{Multi-Criteria Decision Making: TOPSIS}
+To provide users with personalized recommendations, we implemented the Technique for Order of Preference by Similarity to Ideal Solution (TOPSIS) \cite{hwang1981methods}. This method ranks alternatives based on their geometric distance to an ideal best solution and an ideal worst solution.
+
+\subsubsection{Implementation and Dynamic Criteria}
+The implementation in our backend (\texttt{logic.py}) allows for dynamic criteria selection based on user-defined profiles. For a standard user, the system may prioritize price and fuel efficiency, whereas a performance-oriented profile might place higher weights on engine power.
+
+\subsubsection{Integration of Soft Preferences}
+A key innovation in our approach is the integration of ``Soft Preferences.'' Unlike hard filters that remove cars from the pool, soft preferences allow users to specify desired makes or styles. These are converted into scored ``pseudo-columns'' that are incorporated into the TOPSIS weighting matrix.
+
+To maintain ranking coherence regardless of the number of selected preferences, we implemented a \textbf{dual-block weighting strategy}. The total criteria influence is divided: 70\% is allocated to the primary functional requirements (from user sliders), and 30\% is reserved for the combined set of soft preferences. Within this 30\% block, individual weights are distributed equally as $w_{soft} = 0.3 / n$, where $n$ is the number of selections.
+
+Furthermore, the matching score $S$ for each preference follows a linear decay function to respect the user's priority order:
+\begin{equation}
+  S(idx) = \max(0.1, 1.0 - (idx \cdot 0.1))
+\end{equation}
+where $idx$ is the position of the preference in the user's list. This ensures that the top-10 choices retain a meaningful gradient of importance, while subsequent choices are treated with a baseline minimum score. This strategy allows the system to be highly personalized without sacrificing the robustness of the core value indicators.
+
+\subsubsection{Algorithmic Flow}
+The core of our recommendation engine relies on the TOPSIS algorithm to process the decision matrix $X$,
+where rows represent the available vehicles ($m$) and columns represent the specifications ($n$). We implemented the following five steps to calculate the final rankings:
+
+\begin{enumerate}
+  \item \textbf{Vector Normalization:}
+    Since the dataset contains features with vastly different scales—for example, \textit{Price} is in the thousands while \textit{Cylinders} is usually a single digit.It was necessary to normalize the data.
+    This ensures that all variables are considered equally. For vehicle $i$ and feature $j$, We calculated the normalized value $r_{ij}$ as:
+    \begin{equation}
+      r_{ij} = \frac{x_{ij}}{\sqrt{\sum_{k=1}^{m} x_{kj}^2}}
+    \end{equation}
+
+  \item \textbf{Applying User Weights:}
+    The weights vector $W$ is directly derived from the user's input on the front-end sliders.
+    If a user values fuel efficiency over power, the corresponding weight $w_j$ increases. The weighted normalized value $v_{ij}$ is calculated by:
+    \begin{equation}
+      v_{ij} = w_j \cdot r_{ij}
+    \end{equation}
+
+  \item \textbf{Defining Ideal Solutions:}
+    In this step, the algorithm identifies the "Positive Ideal" ($A^+$) and "Negative Ideal" ($A^-$) solutions.
+    We configured the logic to distinguish between benefit criteria and cost criteria. For instance, \textit{MPG} is treated as a benefit (maximize),
+    while \textit{Price} and \textit{Mileage} are treated as costs (minimize).
+    \begin{equation}
+      \begin{split}
+        A^+ &= \{v_1^+, \dots, v_n^+\} = \{ (\max_i v_{ij} | j \in J), (\min_i v_{ij} | j \in J') \} \\
+        A^- &= \{v_1^-, \dots, v_n^-\} = \{ (\min_i v_{ij} | j \in J), (\max_i v_{ij} | j \in J') \}
+      \end{split}
+    \end{equation}
+    Here, $J$ represents the set of benefit attributes and $J'$ represents the cost attributes.
+
+  \item \textbf{Calculating Distances:}
+    To measure how a car compares to these theoretical best and worst options, we used the Euclidean distance formula.
+    This calculates the geometric separation of each vehicle $i$ from the ideal best ($d_i^+$) and ideal worst ($d_i^-$):
+    \begin{equation}
+      d_i^+ = \sqrt{\sum_{j=1}^{n} (v_{ij} - v_j^+)^2}, \quad
+      d_i^- = \sqrt{\sum_{j=1}^{n} (v_{ij} - v_j^-)^2}
+    \end{equation}
+
+  \item \textbf{Final Ranking Score:}
+    In this step, we computed the relative closeness score $R_i$.
+    This score represents a ratio where a value closer to 1 means the car is not only far from the "worst" option but very close to the "best" option defined by the user.
+    \begin{equation}
+      R_i = \frac{d_i^-}{d_i^+ + d_i^-}, \quad 0 \le R_i \le 1
+    \end{equation}
+\end{enumerate}
+
+Once $R_i$ is calculated for every car in the filtered dataset, the system sorts them in descending order to present the top recommendations.

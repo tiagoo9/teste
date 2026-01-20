@@ -1,0 +1,12 @@
+*.csv
+*.zip
+*.gz
+*.log
+*.fls
+*.log
+*.fdb_latexmk
+*.synctex.gz
+*.aux
+*.toc
+*.DS_Store
+*.joblib

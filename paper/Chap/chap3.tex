@@ -1,0 +1,234 @@
+\section{Data Preparation}
+
+Two datasets were worked on in the notebook: one called dataVehicles (with columns such as price, year, manufacturer, etc.) and another called data (with columns such as Make, Model, Year, MSRP, etc.).
+\subsection{Data Vehicles}
+The first dataset focuses on vehicle listings and includes information such as price, year, manufacturer, model, condition, mileage, fuel type, transmission, and other general characteristics. The main goal when working with this dataset was to clean the data and make it more consistent and representative of the real market.
+At the beginning, the dataset was explored to identify common data quality issues. It became clear that there were extreme values, missing information, and some inconsistencies across several columns. One of the most important steps was the treatment of the vehicle price. A small number of vehicles had extremely high prices, which did not represent the majority of the market and strongly affected statistics and visual analysis. These extreme values were removed so that the analysis would focus on more realistic and representative price ranges.
+Mileage (odometer) was another key variable that required attention. Some vehicles had unrealistically high mileage values, which could lead to incorrect conclusions about vehicle condition and value. Cleaning this column helped ensure a more reliable interpretation of vehicle usage and wear.
+The “condition” column also required specific treatment. It contained similar categories expressed in different ways and several missing values. To improve consistency, some condition values were unified, and missing values were filled using the most common condition in the dataset. This approach allowed the preservation of records that would otherwise be lost. Afterwards, the condition information was converted into an ordered numerical format, making it easier to compare vehicles and use this variable in later analysis.
+Other columns, such as manufacturer, model, fuel type, transmission, drive type, size, and vehicle type, were kept because they provide important context about the vehicle and help identify patterns between different segments of the market. Overall, this dataset was cleaned and structured to reduce noise and ensure that the remaining data accurately reflected typical vehicle listings.
+\subsection{Data}
+The second dataset contains more detailed technical and market-related information about vehicles, such as engine power, number of cylinders, fuel type, fuel consumption, number of doors, popularity, and manufacturer suggested retail price (MSRP). The work on this dataset focused on correcting invalid values, filling missing data, and creating new variables that better describe vehicle characteristics.
+During the initial inspection, several invalid or missing values were identified. For example, some vehicles had missing engine power, missing fuel type, or zero cylinders. In particular, electric vehicles naturally have zero cylinders, so this situation was handled carefully to avoid incorrect assumptions. Missing values in technical columns were filled using logical rules or common values within the dataset to maintain consistency.
+Fuel consumption values for city and highway driving were analysed and combined into a single average consumption value. This provided a clearer and simpler measure of overall efficiency and allowed easier comparison between vehicles. Vehicle age was also calculated from the manufacturing year, as age is more intuitive and useful than the year alone when analysing depreciation.
+Several new variables were created to enrich the dataset. Relationships between price and technical features, such as price relative to engine power, were introduced to allow fairer comparisons between vehicles with different configurations. Vehicles were also classified into luxury and non-luxury segments based on their price, making it possible to analyse differences between market segments.
+Some columns that added little value or increased complexity without clear benefits were removed to keep the dataset simpler and more focused on the analysis goals. By the end of the process, this dataset became more structured, consistent, and informative, making it suitable for exploratory analysis and further study of pricing, efficiency, and market positioning.
+
+\subsection{Data Cleaned Results}
+\subsubsection{Relationship between Price and Condition}
+
+The Fig \ref{fig:price_condition} shows the distribution of vehicle prices according to their condition, using a boxplot representation. Overall, it is clear that vehicle condition has a strong influence on price levels and price variability.
+
+Vehicles classified as “like new” present the highest median prices, indicating that cars in near-new condition tend to be valued significantly higher. This category also shows a wide spread of prices, with many high-value outliers, reflecting the presence of premium and luxury vehicles in excellent condition.
+
+The “good” condition category has slightly lower median prices than “like new”, but still displays a broad price range. This suggests that vehicles in good condition cover a wide segment of the market, from affordable cars to high-end models, which explains the large number of outliers at higher price levels.
+
+Vehicles in “fair” condition show a noticeably lower median price compared to the previous categories. The price distribution is more concentrated, although some extreme outliers are still present. This indicates that while most fair-condition vehicles are relatively affordable, there are exceptions, possibly due to rare models or pricing inconsistencies.
+
+Finally, “salvage” vehicles have the lowest median prices and the smallest price range. This reflects their damaged or rebuilt status, which strongly reduces market value. Even though a few higher-priced outliers exist, the majority of salvage vehicles remain clustered at the lower end of the price scale.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/pricebycondition.png}
+  \caption{Price by Condition Visualization}
+  \label{fig:price_condition}
+\end{figure}
+
+\subsubsection{Relationship between Price and Year of Vehicle}
+
+The Fig \ref{fig:price_year} illustrates the relationship between the price of vehicles and their year of manufacture, with each point representing a vehicle. The colours indicate the vehicle’s condition using an ordinal scale, allowing the comparison of price patterns across different conditions.
+
+Overall, there is a clear trend showing that newer vehicles tend to have higher prices, while older vehicles are generally less expensive. Vehicles produced in more recent years are concentrated at higher price levels, reflecting lower depreciation and more modern features. In contrast, vehicles from earlier decades are mostly clustered at lower prices, with only a few high-priced exceptions.
+
+The spread of prices increases noticeably for newer vehicles. This indicates that recent models can vary widely in value, ranging from affordable cars to high-end or luxury vehicles. Older vehicles show a more compressed price range, suggesting more limited market value regardless of condition.
+
+Vehicle condition also plays an important role. Vehicles with better condition ratings tend to appear more frequently at higher price levels, particularly among newer models. Poorer-condition vehicles are more concentrated at the lower end of the price scale, even when they are relatively recent, showing that condition can significantly reduce value despite a newer manufacturing year.
+
+A small number of extreme outliers are visible across several years, including very high prices that likely correspond to luxury, collectible, or incorrectly listed vehicles. These points stand apart from the general trend but do not change the overall pattern.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/pricevsyearofvehicle.png}
+  \caption{ Price vs Year of Vehicle Visualization}
+  \label{fig:price_year}
+\end{figure}
+
+\subsubsection{Relationship between MSRP and Age}
+The Fig \ref{fig:msrp_age} shows the relationship between the manufacturer’s suggested retail price (MSRP) and the age of the vehicle, distinguishing between luxury and non-luxury vehicles. Each point represents a vehicle, with colour indicating whether it belongs to the luxury segment.
+
+Overall, the chart reveals a clear depreciation trend: as vehicle age increases, MSRP generally decreases. Newer vehicles are concentrated at higher price levels, while older vehicles tend to have significantly lower prices. This confirms the expected impact of age on vehicle value.
+
+Luxury vehicles consistently appear at much higher price levels compared to non-luxury vehicles across all age groups. Even as they age, luxury vehicles maintain higher MSRP values, indicating slower depreciation when compared to standard vehicles. This suggests that brand positioning and premium features help preserve value over time.
+
+Non-luxury vehicles show a more pronounced drop in price as age increases. After a certain age, their prices cluster at lower values, reflecting faster depreciation and reduced market demand. The price range for older non-luxury vehicles is also narrower, indicating fewer high-value exceptions.
+
+A small number of high-priced outliers can be observed, particularly among luxury vehicles at lower ages. These points likely represent high-end models or exceptional cases, but they do not alter the overall trend.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/msrpvsavage.png}
+  \caption{MSRP vs Age Visualization}
+  \label{fig:msrp_age}
+\end{figure}
+
+\subsection{Model Configurations and Hyperparameter Exploration}
+
+For each algorithm implemented, an extensive hyperparameter exploration was conducted within the \textit{V\_11\_Treino\_e\_Avaliacao.ipynb} notebook. Dozens of combinations were evaluated, varying parameters such as tree depth, learning rate, and regularization strengths. The results presented in Table \ref{tab:scenario_results} reflect only the \textbf{best configurations} found for each specific model type in each scenario, ensuring a fair comparison between the optimized versions of each architecture.
+
+The Final models were selected based on their balance between MAE and $R^2$. For the Random Forest, the configuration with $max\_depth = 40$ and the \textit{friedman\_mse} criterion was the most robust. For XGBoost, the "Ultra Deep" configuration ($max\_depth = 50$) proved superior in capturing complex pricing patterns, outperforming the baseline linear models.
+
+\subsection{Champion Model Performance Diagnostics}
+
+To further validate the predictive behavior of the selected champion model (XGBoost), diagnostic plots were generated as shown in Figure \ref{fig:best_model_plots_1} and \ref{fig:best_model_plots_2}. These visualizations are essential in regression to ensure that the model is not just achieving good metrics, but also behaving predictably across the entire price range.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/output1.png}
+  \caption{Performance Diagnostics for the Best Model - Actual vs Predicted and Residuals}
+  \label{fig:best_model_plots_1}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/output.png}
+  \caption{Performance Diagnostics for the Best Model - Detailed Metrics}
+  \label{fig:best_model_plots_2}
+\end{figure}
+
+The diagnostic analysis consists of two main components:
+\begin{enumerate}
+  \item \textbf{Actual vs. Predicted Plot}: This plot evaluates the alignment between the target values and the model's estimates. Points clustered tightly along the 45-degree identity line indicate that the model's predictions are accurate and unbiased. Any systematic deviation from this line would suggest consistent under- or over-estimation in certain price brackets.
+  \item \textbf{Residuals vs. Predicted Plot}: This plot displays the error (Residual = Actual - Predicted) on the vertical axis. In a well-fitted model, the residuals should be randomly distributed around the zero-line with no apparent pattern. A random distribution indicates that the model has successfully captured the systematic information in the data, leaving only white noise as error.
+\end{enumerate}
+
+\subsection{Advanced Evaluation: REC Curve Analysis}
+
+To further assess the model's reliability across different error thresholds, we performed an advanced evaluation using the Regression Error Characteristic (REC) curve. Unlike standard metrics that provide a single average value (like MAE), the REC curve provides a comprehensive view of accuracy as a function of the permissible error tolerance.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{assets/REC.png}
+  \caption{Regression Error Characteristic (REC) Curve Comparison}
+  \label{fig:rec_curve}
+\end{figure}
+
+The REC curve (Figure \ref{fig:rec_curve}) plots the cumulative distribution of the absolute relative error calculated for each model. The area under the curve (AUC-REC) serves as a robust global performance indicator. Our champion model demonstrates a rapid ascent, achieving near-total coverage (approx. 95\% accuracy) within a 10\% relative error margin. This confirms that the model is not only accurate on average but also highly consistent, maintaining precision even as the error tolerance is narrowed.
+
+Overall, this experimental process highlights the importance of systematic hyperparameter exploration and the careful selection of final model configurations, ensuring an optimal balance between robustness, accuracy, and computational efficiency.
+
+\subsection{Scenarios}
+
+The primary motivation for defining the following scenarios was to assess the impact of categorical value imputation strategies on machine learning model performance.
+
+\subsubsection{Removal of Records with Missing \texttt{paint\_color} Values}
+
+In Scenario~2, missing values in the \texttt{paint\_color} feature were handled by removing rows with empty values, rather than imputing them. This \textit{listwise deletion} approach resulted in the elimination of 42{,}208 records, or approximately 8\% of the dataset. The goal was to compare whether imputing missing values or removing rows leads to better model performance.
+
+\subsubsection{Alternative Imputation Strategy for the \texttt{condition} Feature}
+
+In Scenario~3, missing \texttt{condition} values were imputed using the mean of the encoded values, as opposed to the mode used in the baseline. This ordinal feature was treated as a continuous variable, capturing more variability by reducing the dominance of the most frequent category, with the aim of evaluating the impact on predictive performance.
+
+\subsubsection{Alternative Fallback Imputation for the \texttt{drive} Feature}
+
+In Scenario~4, missing values in the \texttt{drive} feature were imputed with the most frequent category, rather than the \textit{unknown} label used in the original scenario. This strategy avoids creating a new category, simplifying the model while still filling missing values with a statistically grounded approach.
+
+\subsubsection{Binary Encoding for the \texttt{condition} Feature}
+
+In Scenario~5, the \texttt{condition} feature was encoded using binary encoding, creating a separate binary feature for each category. This approach treats each category independently, removing ordinal assumptions and increasing the dimensionality of the feature space. The goal was to assess how removing ordinal constraints affects model performance.
+
+\subsubsection{Binary Encoding for All Categorical Features}
+
+In Scenario~6, binary encoding was applied to all categorical features in the dataset. This technique represents categories as binary digits, resulting in a more compact feature space compared to one-hot encoding while avoiding the assumptions of ordinal encoding. The goal was to assess how applying this encoding strategy globally across all categorical variables influences model performance and scalability.
+
+\subsubsection{Selective Record Removal and Feature Exclusion}
+
+In Scenario~7, a more aggressive data cleaning strategy was implemented. For the \texttt{size} feature, records that could not be imputed directly via make and model were removed. Rows with missing values in \texttt{transmission} and \texttt{fuel} were also deleted, as they accounted for only 161 records. Furthermore, rows with missing values in the \texttt{condition} and \texttt{color} features were dropped because their values could not be reliably inferred, which involved the removal of 47,029 records. For the \texttt{drive} feature, missing values were handled by dropping the rows instead of assigning an \textit{unknown} label. This strategy resulted in a final dataset shape of (120,020, 32) and led to a decrease in overall model performance.
+
+\setlength{\tabcolsep}{18pt} % Aumenta o espaço entre as colunas
+\renewcommand{\arraystretch}{1.2}
+
+\begin{table*}[h!]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{\textbf{Scenario}} & \multirow{2}{*}{\textbf{Models}} & \multicolumn{4}{c|}{\textbf{Metrics}} \\
+    \cline{3-6}
+    & & \textbf{MAE} & \textbf{MdAPE} & \textbf{R2} & \textbf{Accuracy} \\
+    \hline
+    \multirow{3}{*}{Scenario 1 - Initial}
+    & \textbf{XGBoost}  & \textbf{1883.61}  & \textbf{0.0453} & \textbf{0.8866} & \textbf{95.47\%}     \\
+    & Random Forest & 1960.55 & 0.0673 & 0.8965 & 93.27\%      \\
+    & LightGBM  & 2295.94 & 0.1087 & 0.8917 & 89.13\%     \\
+    & Linear Regression  & 4993.30 & 0.2468 & 0.6677 & 75.32\%      \\
+
+    \hline
+
+    \multirow{3}{*}{Scenario 2 - Proposed}
+    & \textbf{XGBoost}  & \textbf{1580.20} & \textbf{0.0375} & \textbf{0.9215} & \textbf{96.25\%}  \\
+    & Random Forest & 1758.07 & 0.0632 & 0.9168 & 93.68\%\\
+    & LightGBM  & 2022.70 & 0.0978 & 0.9160 & 90.22\%  \\
+    & Linear Regression  & 4684.18 & 0.2369 & 0.7103 & 76.31\%  \\
+
+    \hline
+    \multirow{3}{*}{Scenario 3} & \textbf{XGBoost}  & \textbf{1772.76} & \textbf{0.0460} & \textbf{0.9029} & \textbf{95.40\%}\\
+    & Random Forest & 1946.04 & 0.0674 & 0.8976 & 93.26\% \\
+    & LightGBM  &  2292.51 & 0.1083 & 0.8924 & 89.17\%\\
+    & Linear Regression & 4996.82 & 0.2471 & 0.6673 & 75.29\% \\
+
+    \hline
+    \multirow{3}{*}{Scenario 4}
+    & \textbf{XGBoost}  & \textbf{1887.75}    & \textbf{0.0452} & \textbf{0.8854} & \textbf{95.48\%}\\
+    & Random Forest  & 1953.42  & 0.0675 & 0.8964 & 93.25\% \\
+    & LightGBM  & 2296.52 & 0.1083 & 0.8921 & 89.17\%\\
+    & Linear Regression  & 4996.72 &  0.2466 & 0.6677 & 75.34\%\\
+
+    \hline
+    \multirow{3}{*}{Scenario 5}
+    & \textbf{XGBoost}  & \textbf{1886.07} & \textbf{0.0448} & \textbf{0.8861} & \textbf{95.52\%} \\
+    & Random Forest  & 1952.97 &  0.0676 & 0.8969  & 93.24\% \\
+    & LightGBM  & 2287.89 & 0.1081 &  0.8928 & 89.19\%\\
+    & Linear Regression & 4993.30 & 0.2468 & 0.6677 & 75.32\%\\
+
+    \hline
+    \multirow{3}{*}{Scenario 6 }
+    & \textbf{XGBoost} & \textbf{1872.39} & \textbf{0.0442} & \textbf{0.8870} & \textbf{95.50\%}  \\
+    & Random Forest  & 1940.67 & 0.0680 & 0.8987 & 93.20\%\\
+    & LightGBM  & 2278.48 & 0.1077 & 0.8934  &  89.23\\
+    & Linear Regression & 4994.00 & 0.2470 & 0.6675 & 75.30\% \\
+
+    \hline
+
+    \multirow{3}{*}{Scenario 7 }
+    & \textbf{XGBoost} & \textbf{1858.43} & \textbf{0.0829} & \textbf{0.8916} & \textbf{91.71\%}  \\
+    & Random Forest  & 2026.11 & 0.0986 & 0.8849 & 90.14\%\\
+    & LightGBM  & 2122.13 & 0.1221 & 0.8902  &  87.79\%\\
+    & Linear Regression & 4626.35 & 0.2834 & 0.6560 & 71.64\% \\
+
+    \hline
+
+  \end{tabular}
+
+  \vspace{10pt}
+  \caption{Model Comparison Based on Metrics and Scenarios}
+  \label{tab:scenario_results}
+\end{table*}
+
+\subsection{Discussion of Scenario Results}
+
+The performance metrics presented in Table \ref{tab:scenario_results} provide a comprehensive overview of how different preprocessing strategies and model architectures interact in the context of vehicle price prediction.
+
+\subsubsection{Superiority of Gradient Boosting Models}
+A primary observation across all scenarios is the clear dominance of \textbf{XGBoost} and, in several metrics, \textbf{LightGBM} over traditional algorithms. XGBoost consistently achieved the highest Accuracy (peaking at 96.25\% in Scenario 2) and the lowest MAE. This suggests that the gradient boosting framework is exceptionally well-suited for this dataset, likely due to its ability to iteratively minimize residuals and handle non-linear relationships that are inherent in used car pricing (e.g., the non-linear depreciation of value over mileage).
+
+In contrast, \textbf{Linear Regression} results were consistently poor, with an $R^2$ often falling below 0.70 and MAE values nearly triple those of the boosting models. This confirms that a simple linear assumption is insufficient to capture the complex interplay of categorical features like \texttt{manufacturer}, \texttt{drive}, and \texttt{condition}.
+
+\subsubsection{Impact of Data Quality vs. Quantity (Scenario 2)}
+Scenario 2, which utilized listwise deletion for records with missing descriptive features instead of imputation, yielded the best overall performance. For instance, the XGBoost model reached its lowest MAE of 1580.20. These results demonstrate that records with missing values for key features such as \texttt{paint\_color} often carry noise or inconsistencies that imputation cannot fully resolve. In this context, prioritizing data "cleanliness" over the sheer volume of records proved to be a more effective strategy for model generalization.
+
+\subsubsection{Sensitivity to Imputation and Encoding (Scenarios 3--6)}
+Results from Scenarios 3, 4, and 5 reveal that the advanced models (XGBoost and Random Forest) are remarkably robust to variations in imputation strategies for secondary features. Changing the imputation of \texttt{drive} or using mean-based imputation for ordinal conditions resulted in accuracy fluctuations of less than 0.1\%.
+
+Furthermore, the transition to \textbf{Binary Encoding} (Scenarios 5 and 6) maintained high performance levels. This indicates that tree-based boosting models can efficiently partition high-dimensional binary spaces without the need for strict ordinal assumptions, allowing for greater flexibility in handling categorical hierarchies.
+
+\subsubsection{Performance Degradation in Scenario 7}
+The aggressive pruning of records in Scenario 7 led to a noticeable decline in all metrics. By dropping over 47,000 rows with missing values in the \texttt{condition} and \texttt{color} features instead of using imputation, the model lost significant predictive signal due to the reduced dataset size. This degradation highlights a trade-off: while prioritized cleanliness worked in Scenario 2, the excessive loss of data volume in Scenario 7 deprives the model of the breadth required to accurately estimate prices across all market segments.
